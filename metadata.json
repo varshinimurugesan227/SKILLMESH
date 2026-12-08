@@ -1,0 +1,6 @@
+{
+  "name": "SKILLMESH",
+  "description": "A multidomain skill networking and career development platform using graph-based algorithms (Cosine Similarity, Personalized PageRank, and Breadth-First Search).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
