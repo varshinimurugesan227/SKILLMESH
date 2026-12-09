@@ -94,37 +94,32 @@ export function ProfilePage({ student, graph, onSaveProfile }: ProfilePageProps)
       <section className="rounded-2xl border border-[#E6E1F2] bg-white p-6 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EFEBF7] pb-4">
           <div>
-            <p className="text-xs font-semibold text-[#6D4AFF]">Student Profile & Competencies</p>
-            <h2 className="mt-1 font-display text-xl font-bold text-[#1A1625]">
-              Update Academic Details & Existing Skills
-            </h2>
-            <p className="mt-1 text-sm text-[#5E5676]">
-              Any changes saved here immediately recalculate Personalized PageRank in Module 2,
-              BFS starting points in Module 3, and your Career Roadmap.
+            <h2 className="font-display text-xl font-bold text-[#1A1625]">Profile & Skills</h2>
+            <p className="mt-0.5 text-sm text-[#5E5676]">
+              Updates immediately refresh your career match and roadmap.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={applyValidationPreset}
-              className="rounded-xl border border-[#DCD4F4] bg-[#F5F2FF] px-3.5 py-2.5 text-xs font-semibold text-[#4C1D95] hover:bg-[#EAE3FF]"
+              className="rounded-xl border border-[#DCD4F4] bg-[#F5F2FF] px-3.5 py-2 text-xs font-semibold text-[#4C1D95] hover:bg-[#EAE3FF]"
             >
-              Load Data Scientist Test Profile
+              Load Data Scientist Example
             </button>
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#6D4AFF] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#5B39E8]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#6D4AFF] px-4 py-2 text-sm font-semibold text-white hover:bg-[#5B39E8]"
             >
               <Save className="h-4 w-4" />
-              Save Profile Changes
+              Save
             </button>
           </div>
         </div>
 
         {savedToast && (
           <div className="mt-4 rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] px-4 py-2.5 text-xs font-medium text-[#065F46]">
-            Profile updated! Graph rankings, compatibility percentages, and roadmaps have been
-            recomputed.
+            Profile saved and career roadmap updated.
           </div>
         )}
 

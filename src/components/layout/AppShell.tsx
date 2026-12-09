@@ -28,9 +28,9 @@ const PRIMARY_NAV: {
   icon: React.ComponentType<{ className?: string }>;
 }[] = [
   { id: 'home', label: 'Home', icon: Home },
-  { id: 'career-path', label: 'My Career Path', icon: Map },
+  { id: 'career-path', label: 'Career Path', icon: Map },
   { id: 'learning-hub', label: 'Learning Hub', icon: BookOpen },
-  { id: 'community', label: 'Skill Community', icon: Users },
+  { id: 'community', label: 'Community', icon: Users },
 ];
 
 interface AppShellProps {
@@ -81,7 +81,7 @@ export function AppShell({
     <div className="min-h-screen bg-[#F7F6FB] text-[#1A1625] flex flex-col">
       <header className="sticky top-0 z-40 border-b border-[#E7E2F3] bg-white/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-6 px-4 py-3 sm:px-8">
-          {/* Zone 1: Brand Title */}
+          {/* Brand Title */}
           <button
             type="button"
             onClick={() => handleNav('home')}
@@ -95,10 +95,10 @@ export function AppShell({
             </span>
           </button>
 
-          {/* Zone 2: 4 Primary Student Navigation Links (Desktop) */}
+          {/* 4 Primary Navigation Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-2 lg:gap-6"
+            className="hidden md:flex items-center gap-2 lg:gap-5"
           >
             {PRIMARY_NAV.map((item) => {
               const Icon = item.icon;
@@ -108,7 +108,7 @@ export function AppShell({
                   key={item.id}
                   type="button"
                   onClick={() => handleNav(item.id)}
-                  className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'bg-[#F3EEFF] text-[#4C1D95] font-semibold'
                       : 'text-[#524A6B] hover:bg-[#FAF9FD] hover:text-[#1A1625]'
@@ -123,13 +123,13 @@ export function AppShell({
             })}
           </nav>
 
-          {/* Zone 3: Compact Profile Menu */}
+          {/* Compact Profile Menu */}
           <div className="relative shrink-0" ref={menuRef}>
             <button
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
               aria-expanded={menuOpen}
-              className="flex items-center gap-2.5 rounded-xl border border-[#E6E1F2] bg-[#FAF9FD] px-2.5 py-1.5 text-left transition-colors hover:border-[#C7BAE8] hover:bg-[#F3EEFF] whitespace-nowrap shrink-0"
+              className="flex items-center gap-2 rounded-xl border border-[#E6E1F2] bg-[#FAF9FD] px-2.5 py-1.5 text-left transition-colors hover:border-[#C7BAE8] hover:bg-[#F3EEFF] whitespace-nowrap shrink-0"
             >
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#6D4AFF] font-display text-xs font-bold text-white">
                 {initials || 'ST'}
@@ -144,15 +144,14 @@ export function AppShell({
             </button>
 
             {menuOpen && (
-              <div className="absolute right-0 mt-2 w-64 rounded-2xl border border-[#E6E1F2] bg-white p-2 shadow-lg z-50">
-                <div className="border-b border-[#EFEBF7] px-3 py-2.5">
+              <div className="absolute right-0 mt-2 w-60 rounded-2xl border border-[#E6E1F2] bg-white p-2 shadow-lg z-50">
+                <div className="border-b border-[#EFEBF7] px-3 py-2">
                   <div className="text-sm font-semibold text-[#1A1625] truncate">
                     {student.fullName}
                   </div>
-                  <div className="text-xs text-[#6B6482] truncate">{student.email}</div>
-                  <div className="mt-1.5 text-[11px] text-[#524A6B] truncate">
-                    Goal: <span className="font-semibold text-[#1A1625]">{targetRole.title}</span>{' '}
-                    · <span className="font-mono font-semibold text-[#059669]">{compatibilityPct}%</span>
+                  <div className="mt-0.5 text-[11px] text-[#524A6B] truncate">
+                    {targetRole.title} ·{' '}
+                    <span className="font-mono font-semibold text-[#059669]">{compatibilityPct}%</span>
                   </div>
                 </div>
 
@@ -167,7 +166,7 @@ export function AppShell({
                     }`}
                   >
                     <UserCircle className="h-4 w-4 text-[#6D4AFF]" />
-                    <span>Profile & Skill Settings</span>
+                    <span>Profile & Skills</span>
                   </button>
 
                   <button
@@ -181,7 +180,7 @@ export function AppShell({
                   >
                     <span className="flex items-center gap-2.5">
                       <Crown className="h-4 w-4 text-[#6D4AFF]" />
-                      <span>Membership Plan</span>
+                      <span>Membership</span>
                     </span>
                     <span className="font-mono text-[11px] font-semibold text-[#6D4AFF]">
                       {student.membershipPlan}
@@ -198,7 +197,7 @@ export function AppShell({
                     }`}
                   >
                     <Wrench className="h-4 w-4 text-[#6B6482]" />
-                    <span>Admin Career & Skill DB</span>
+                    <span>Career & Skill DB</span>
                   </button>
                 </div>
 

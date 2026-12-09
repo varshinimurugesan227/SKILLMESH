@@ -45,19 +45,13 @@ export function MembershipPage({ student, onChangePlan }: MembershipPageProps) {
       <section className="rounded-2xl border border-[#E6E1F2] bg-white p-6 shadow-sm">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-semibold text-[#6D4AFF]">
-              Membership Comparison · Simulated Subscription Status
-            </p>
-            <h2 className="mt-1 font-display text-xl font-bold text-[#1A1625]">
-              Choose Your SKILLMESH Learning Plan
-            </h2>
-            <p className="mt-1 text-sm text-[#5E5676]">
-              Upgrade or switch plans below to preview Premium capabilities. Subscription status is
-              simulated locally until a real payment gateway is integrated.
+            <h2 className="font-display text-xl font-bold text-[#1A1625]">Membership Plan</h2>
+            <p className="mt-0.5 text-sm text-[#5E5676]">
+              Compare Free and Premium plans (simulated local preview).
             </p>
           </div>
           <div className="rounded-xl bg-[#F3EEFF] px-4 py-2 text-xs font-semibold text-[#4C1D95] shrink-0">
-            Active Plan: <span className="font-mono">{student.membershipPlan}</span>
+            Plan: <span className="font-mono">{student.membershipPlan}</span>
           </div>
         </div>
       </section>

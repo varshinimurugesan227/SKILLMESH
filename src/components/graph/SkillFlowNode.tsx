@@ -66,32 +66,32 @@ export function SkillFlowNode({ data }: { data: SkillFlowNodeData }) {
     case 'completed':
       borderColor = '#10B981';
       backgroundColor = '#ECFDF5';
-      stateLabel = 'Completed';
+      stateLabel = 'Your Skills';
       stateTextColor = '#065F46';
       break;
     case 'learning':
       borderColor = '#3B82F6';
       backgroundColor = '#EFF6FF';
-      stateLabel = 'Currently Learning';
+      stateLabel = 'Skills to Improve';
       stateTextColor = '#1E40AF';
       break;
     case 'recommended':
       borderColor = '#8B5CF6';
       backgroundColor = '#F5F3FF';
-      stateLabel = 'Recommended';
+      stateLabel = 'Skills to Learn';
       stateTextColor = '#5B21B6';
       break;
     case 'pending':
       borderColor = '#F472B6';
       backgroundColor = '#FDF2F8';
-      stateLabel = 'Pending';
+      stateLabel = 'Skills to Learn';
       stateTextColor = '#9D174D';
       break;
     case 'career':
       borderColor = '#4338CA';
       backgroundColor = '#EEF2FF';
       ringClass = 'ring-2 ring-[#4338CA]/30';
-      stateLabel = 'Target Career';
+      stateLabel = 'Your Career Goal';
       stateTextColor = '#312E81';
       break;
     default:

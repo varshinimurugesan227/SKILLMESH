@@ -145,10 +145,10 @@ export function AuthView({
             </span>
           </div>
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#5B5373]">
-            <span className="whitespace-nowrap">Cosine Similarity Graph</span>
-            <span className="whitespace-nowrap">Personalized PageRank</span>
-            <span className="whitespace-nowrap">BFS Path Traversal</span>
-            <span className="whitespace-nowrap">Peer Marketplace</span>
+            <span className="whitespace-nowrap">Skill Graph</span>
+            <span className="whitespace-nowrap">Career Path</span>
+            <span className="whitespace-nowrap">Learning Hub</span>
+            <span className="whitespace-nowrap">Community</span>
           </nav>
           <div className="flex items-center gap-2 shrink-0">
             <button
@@ -156,7 +156,7 @@ export function AuthView({
               onClick={handleQuickDemo}
               className="rounded-lg bg-[#6D4AFF] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#5B39E8] whitespace-nowrap shrink-0"
             >
-              Demo Student Login
+              Demo Login
             </button>
           </div>
         </div>
@@ -166,32 +166,25 @@ export function AuthView({
         {/* Left Presentation Column */}
         <section className="lg:col-span-5 space-y-6 pt-2">
           <div>
-            <p className="text-xs font-semibold tracking-wide text-[#6D4AFF]">
-              Multidomain Skill Networking Using Graph-Based Algorithms
-            </p>
-            <h1 className="mt-2 font-display text-3xl font-bold leading-tight tracking-tight text-[#1A1625] sm:text-4xl [text-wrap:balance]">
-              Map your existing skills to your target career path.
+            <h1 className="font-display text-3xl font-bold leading-tight tracking-tight text-[#1A1625] sm:text-4xl [text-wrap:balance]">
+              Turn your current skills into a clear career path.
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-[#524A6B]">
-              SKILLMESH models cross-domain skills as an interactive weighted network. Enter your
-              current competencies and desired role to compute similarity links, personalized rankings,
-              and shortest learning routes.
+            <p className="mt-3 text-base leading-relaxed text-[#524A6B]">
+              Enter what you know, pick a target role, and get a personalized roadmap with curated
+              resources.
             </p>
           </div>
 
-          <div className="space-y-3 border-t border-[#E6E1F2] pt-6">
+          <div className="space-y-3 border-t border-[#E6E1F2] pt-5">
             <div className="rounded-xl border border-[#E6E1F2] bg-white p-4 shadow-sm">
               <div className="flex items-start gap-3">
                 <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F3EFFF] text-[#6D4AFF]">
                   <Network className="h-4 w-4" />
                 </div>
                 <div>
-                  <h2 className="text-sm font-semibold text-[#1A1625]">
-                    Module 1: Skill Graph Construction & Relationship Mapping
-                  </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[#5E5676]">
-                    Vectorizes skills across 10 domains and connects related skills using real
-                    TF-IDF Cosine Similarity alongside explicit prerequisite edges.
+                  <h2 className="text-sm font-semibold text-[#1A1625]">Skill Relationship Graph</h2>
+                  <p className="mt-0.5 text-xs text-[#5E5676]">
+                    Maps prerequisites and related skills across 10 career domains.
                   </p>
                 </div>
               </div>
@@ -203,12 +196,9 @@ export function AuthView({
                   <Layers className="h-4 w-4" />
                 </div>
                 <div>
-                  <h2 className="text-sm font-semibold text-[#1A1625]">
-                    Module 2: Personalized Skill Ranking & Prioritization
-                  </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[#5E5676]">
-                    Runs Personalized PageRank (PPR) seeded by your proficiency profile and career
-                    goal to prioritize missing skills and discover alternative roles.
+                  <h2 className="text-sm font-semibold text-[#1A1625]">Smart Skill Ranking</h2>
+                  <p className="mt-0.5 text-xs text-[#5E5676]">
+                    Prioritizes what to learn next and highlights matching careers.
                   </p>
                 </div>
               </div>
@@ -220,12 +210,9 @@ export function AuthView({
                   <GitBranch className="h-4 w-4" />
                 </div>
                 <div>
-                  <h2 className="text-sm font-semibold text-[#1A1625]">
-                    Module 3: Interactive Network Exploration Using BFS
-                  </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[#5E5676]">
-                    Executes queue-based Breadth-First Search level by level to reveal reachable
-                    skills, queue steps, and optimal learning paths.
+                  <h2 className="text-sm font-semibold text-[#1A1625]">Step-by-Step Roadmap</h2>
+                  <p className="mt-0.5 text-xs text-[#5E5676]">
+                    Finds the shortest prerequisite-safe route to your career goal.
                   </p>
                 </div>
               </div>

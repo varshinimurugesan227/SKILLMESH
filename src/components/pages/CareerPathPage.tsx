@@ -197,7 +197,7 @@ export function CareerPathPage({
           label: skill.name,
           domain: skill.domain,
           level: skill.level,
-          subtitle: 'Already Acquired',
+          subtitle: 'Your Skills',
           highlightState: 'completed',
         },
       });
@@ -214,8 +214,8 @@ export function CareerPathPage({
           domain: skill.domain,
           level: skill.level,
           subtitle: seq?.currentProficiency
-            ? `Improve: ${seq.currentProficiency} → ${seq.requiredProficiency}`
-            : 'Improve Proficiency',
+            ? `${seq.currentProficiency} → ${seq.requiredProficiency}`
+            : 'Skills to Improve',
           highlightState: 'learning',
           pprBadge: seq ? `Step ${seq.stepNumber}` : undefined,
         },
@@ -233,9 +233,8 @@ export function CareerPathPage({
           label: skill.name,
           domain: skill.domain,
           level: skill.level,
-          subtitle: seq ? `Step ${seq.stepNumber} · BFS Depth ${seq.bfsDepth}` : 'To Learn',
+          subtitle: seq ? `Step ${seq.stepNumber}` : 'Skills to Learn',
           highlightState: isSelected ? 'selected' : 'recommended',
-          pprBadge: seq ? `${seq.relevanceScore}%` : undefined,
         },
       });
     });
@@ -250,7 +249,7 @@ export function CareerPathPage({
           label: skill.name,
           domain: skill.domain,
           level: skill.level,
-          subtitle: 'Unreachable (Missing Graph Link)',
+          subtitle: 'Missing Link',
           highlightState: 'target',
         },
       });
@@ -375,35 +374,26 @@ export function CareerPathPage({
     : analysis.recommendations.slice(0, 6);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* 1. Career Skill Match Banner */}
       <section className="rounded-2xl border border-[#E6E1F2] bg-white p-6 shadow-sm">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#6D4AFF]">
-              <span>My Career Path</span>
-              <span aria-hidden="true">·</span>
-              <span>{targetRole.domain}</span>
-              <span aria-hidden="true">·</span>
-              <span>{targetRole.avgSalaryRange}</span>
-            </div>
-            <h1 className="font-display text-2xl font-bold text-[#1A1625] sm:text-3xl">
-              Target Role: {targetRole.title}
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <span className="text-xs font-semibold text-[#6D4AFF]">{targetRole.domain}</span>
+            <h1 className="mt-0.5 font-display text-2xl font-bold text-[#1A1625]">
+              {targetRole.title}
             </h1>
-            <p className="max-w-2xl text-sm leading-relaxed text-[#5E5676]">
-              {targetRole.description}
-            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 shrink-0">
-            <div className="flex items-center gap-4 rounded-2xl border border-[#EFEBF7] bg-[#FAF9FD] px-5 py-3.5">
+          <div className="flex flex-wrap items-center gap-4 shrink-0">
+            <div className="flex items-center gap-3 rounded-xl border border-[#EFEBF7] bg-[#FAF9FD] px-4 py-2.5">
               <div>
-                <div className="text-xs font-medium text-[#5E5676]">Skill Match</div>
-                <div className="font-mono text-3xl font-bold text-[#059669] tabular-nums">
+                <div className="text-xs text-[#5E5676]">Skill Match</div>
+                <div className="font-mono text-2xl font-bold text-[#059669] tabular-nums">
                   {analysis.compatibilityPercentage}%
                 </div>
               </div>
-              <svg viewBox="0 0 80 80" className="h-14 w-14 shrink-0">
+              <svg viewBox="0 0 80 80" className="h-12 w-12 shrink-0">
                 <circle cx="40" cy="40" r="32" fill="none" stroke="#EFEBF7" strokeWidth="8" />
                 <circle
                   cx="40"
@@ -424,27 +414,27 @@ export function CareerPathPage({
               onClick={onEditHomeSetup}
               className="rounded-xl border border-[#DCD4F4] bg-white px-4 py-2.5 text-xs font-semibold text-[#4C1D95] hover:bg-[#F3EEFF] whitespace-nowrap"
             >
-              Update Skills / Change Goal
+              Edit Skills
             </button>
           </div>
         </div>
 
-        {/* 3-Column Readiness Breakdown: Existing / Improve / Missing */}
-        <div className="mt-6 grid grid-cols-1 gap-4 border-t border-[#EFEBF7] pt-5 md:grid-cols-3">
-          {/* Existing Skills */}
+        {/* 3-Column Breakdown */}
+        <div className="mt-5 grid grid-cols-1 gap-4 border-t border-[#EFEBF7] pt-4 md:grid-cols-3">
+          {/* Your Skills */}
           <div className="rounded-xl border border-[#D1FAE5] bg-[#F6FEF9] p-4">
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-1.5 text-xs font-semibold text-[#065F46]">
                 <CheckCircle2 className="h-4 w-4 text-[#059669]" />
-                Existing Skills
+                Your Skills
               </span>
               <span className="font-mono text-xs font-bold text-[#059669] tabular-nums">
                 {analysis.existingMatchedSkills.length}
               </span>
             </div>
-            <ul className="mt-2.5 space-y-1.5 text-xs text-[#1A1625]">
+            <ul className="mt-2 space-y-1 text-xs text-[#1A1625]">
               {analysis.existingMatchedSkills.length === 0 ? (
-                <li className="text-[#6B6482]">No existing skills added yet.</li>
+                <li className="text-[#6B6482]">None added yet</li>
               ) : (
                 analysis.existingMatchedSkills.map((item) => (
                   <li key={item.skill.id} className="flex items-center justify-between gap-2">
@@ -458,22 +448,20 @@ export function CareerPathPage({
             </ul>
           </div>
 
-          {/* Skills Requiring Improvement */}
+          {/* Skills to Improve */}
           <div className="rounded-xl border border-[#FDE68A] bg-[#FFFDF5] p-4">
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-1.5 text-xs font-semibold text-[#92400E]">
                 <ArrowUpCircle className="h-4 w-4 text-[#D97706]" />
-                Skills Requiring Improvement
+                Skills to Improve
               </span>
               <span className="font-mono text-xs font-bold text-[#D97706] tabular-nums">
                 {analysis.skillsRequiringImprovement.length}
               </span>
             </div>
-            <ul className="mt-2.5 space-y-1.5 text-xs text-[#1A1625]">
+            <ul className="mt-2 space-y-1 text-xs text-[#1A1625]">
               {analysis.skillsRequiringImprovement.length === 0 ? (
-                <li className="text-[#5E5676]">
-                  All your existing skills meet target proficiency levels.
-                </li>
+                <li className="text-[#5E5676]">All levels on track</li>
               ) : (
                 analysis.skillsRequiringImprovement.map((item) => (
                   <li key={item.skill.id} className="flex items-center justify-between gap-2">
@@ -487,28 +475,26 @@ export function CareerPathPage({
             </ul>
           </div>
 
-          {/* Missing Skills */}
+          {/* Skills to Learn */}
           <div className="rounded-xl border border-[#FBCFE8] bg-[#FFF8FB] p-4">
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-1.5 text-xs font-semibold text-[#9D174D]">
                 <AlertCircle className="h-4 w-4 text-[#DB2777]" />
-                Missing Required Skills
+                Skills to Learn
               </span>
               <span className="font-mono text-xs font-bold text-[#9D174D] tabular-nums">
                 {analysis.missingRequiredSkills.length}
               </span>
             </div>
-            <ul className="mt-2.5 space-y-1.5 text-xs text-[#1A1625]">
+            <ul className="mt-2 space-y-1 text-xs text-[#1A1625]">
               {analysis.missingRequiredSkills.length === 0 ? (
-                <li className="text-[#059669] font-medium">
-                  You already cover every required skill for {targetRole.title}!
-                </li>
+                <li className="text-[#059669] font-medium">All required skills covered</li>
               ) : (
                 analysis.missingRequiredSkills.map((item) => (
                   <li key={item.skill.id} className="flex items-center justify-between gap-2">
                     <span className="truncate font-medium">{item.skill.name}</span>
                     <span className="font-mono text-[11px] text-[#9D174D] shrink-0">
-                      {item.importance} · {item.requiredProficiency}
+                      {item.requiredProficiency}
                     </span>
                   </li>
                 ))
@@ -518,27 +504,16 @@ export function CareerPathPage({
         </div>
       </section>
 
-      {/* 2. Interactive Career Roadmap (Module 1 + Module 3) */}
-      <section className="rounded-2xl border border-[#E6E1F2] bg-white p-6 shadow-sm space-y-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between border-b border-[#EFEBF7] pb-4">
-          <div>
-            <p className="text-xs font-semibold text-[#6D4AFF]">
-              Interactive Career Roadmap · Prerequisite & Path Engine
-            </p>
-            <h2 className="mt-1 font-display text-xl font-bold text-[#1A1625]">
-              Your Step-by-Step Path to {targetRole.title}
-            </h2>
-            <p className="mt-1 text-xs text-[#5E5676]">
-              Generated directly from your existing skills using graph connections and
-              prerequisite-ordered Breadth-First Search.
-            </p>
-          </div>
+      {/* 2. Career Roadmap (Module 1 + Module 3) */}
+      <section className="rounded-2xl border border-[#E6E1F2] bg-white p-6 shadow-sm space-y-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[#EFEBF7] pb-3.5">
+          <h2 className="font-display text-lg font-bold text-[#1A1625]">Career Roadmap</h2>
 
           <div className="inline-flex rounded-xl bg-[#F3F0FA] p-1 text-xs font-semibold shrink-0 self-start">
             <button
               type="button"
               onClick={() => setRoadmapView('graph')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 transition-colors whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 transition-colors whitespace-nowrap ${
                 roadmapView === 'graph'
                   ? 'bg-white text-[#1A1625] shadow-sm'
                   : 'text-[#5E5676] hover:text-[#1A1625]'
@@ -550,7 +525,7 @@ export function CareerPathPage({
             <button
               type="button"
               onClick={() => setRoadmapView('steps')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 transition-colors whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 transition-colors whitespace-nowrap ${
                 roadmapView === 'steps'
                   ? 'bg-white text-[#1A1625] shadow-sm'
                   : 'text-[#5E5676] hover:text-[#1A1625]'
@@ -562,36 +537,24 @@ export function CareerPathPage({
           </div>
         </div>
 
-        {/* Unreachable Target Diagnostic (never invent a fake path) */}
+        {/* Unreachable Target Diagnostic */}
         {roadmapBFS.unreachableTargets.length > 0 && (
-          <div className="rounded-xl border border-[#FBCFE8] bg-[#FDF2F8] p-4 space-y-2">
+          <div className="rounded-xl border border-[#FBCFE8] bg-[#FDF2F8] p-3.5 space-y-2">
             <div className="flex items-center gap-2 text-xs font-bold text-[#9D174D]">
               <AlertTriangle className="h-4 w-4 shrink-0" />
               <span>
-                Unreachable Career Skill{roadmapBFS.unreachableTargets.length > 1 ? 's' : ''}{' '}
-                Detected ({roadmapBFS.unreachableTargets.length}) — Missing Graph Connections
+                Missing connections for {roadmapBFS.unreachableTargets.length} skill
+                {roadmapBFS.unreachableTargets.length > 1 ? 's' : ''}
               </span>
             </div>
-            <div className="space-y-2 text-xs text-[#831843]">
+            <div className="space-y-1.5 text-xs text-[#831843]">
               {roadmapBFS.unreachableTargets.map((item) => (
                 <div
                   key={item.skill.id}
-                  className="rounded-lg border border-[#F9A8D4]/60 bg-white/80 p-3"
+                  className="rounded-lg border border-[#F9A8D4]/60 bg-white/80 px-3 py-2"
                 >
-                  <div className="font-semibold text-[#1A1625]">{item.skill.name}</div>
-                  <p className="mt-0.5">{item.reason}</p>
-                  {item.missingPrerequisites.length > 0 && (
-                    <p className="mt-1 font-medium text-[#9D174D]">
-                      Missing prerequisites to connect first:{' '}
-                      {item.missingPrerequisites.map((p) => p.name).join(', ')}
-                    </p>
-                  )}
-                  {item.closestGraphNeighbors.length > 0 && (
-                    <p className="mt-1 text-[#5E5676]">
-                      Related skills linked to {item.skill.name}:{' '}
-                      {item.closestGraphNeighbors.map((n) => n.name).join(', ')}
-                    </p>
-                  )}
+                  <span className="font-semibold text-[#1A1625]">{item.skill.name}: </span>
+                  <span>{item.reason}</span>
                 </div>
               ))}
             </div>
@@ -599,25 +562,25 @@ export function CareerPathPage({
         )}
 
         {roadmapView === 'graph' ? (
-          <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
             <div className="xl:col-span-8 rounded-xl border border-[#E6E1F2] overflow-hidden bg-[#FAF9FD]">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFEBF7] bg-white px-4 py-2.5 text-xs text-[#5E5676]">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFEBF7] bg-white px-4 py-2 text-xs text-[#5E5676]">
                 <div className="flex flex-wrap items-center gap-4">
-                  <span className="font-medium text-[#065F46]">
-                    Acquired ({roadmapBFS.acquiredSkillIds.length})
+                  <span className="font-semibold text-[#065F46]">
+                    Your Skills ({roadmapBFS.acquiredSkillIds.length})
                   </span>
-                  <span className="font-medium text-[#1E40AF]">
-                    To Improve ({roadmapBFS.improveSkillIds.length})
+                  <span className="font-semibold text-[#1E40AF]">
+                    Skills to Improve ({roadmapBFS.improveSkillIds.length})
                   </span>
-                  <span className="font-medium text-[#5B21B6]">
-                    Recommended Sequence ({roadmapBFS.recommendedSequence.length})
+                  <span className="font-semibold text-[#5B21B6]">
+                    Skills to Learn ({roadmapBFS.recommendedSequence.length})
                   </span>
-                  <span className="font-medium text-[#312E81]">Final Goal</span>
+                  <span className="font-semibold text-[#312E81]">Your Career Goal</span>
                 </div>
-                <span className="text-[11px]">Click any skill node to view resources</span>
+                <span className="text-[11px]">Click a node for details</span>
               </div>
 
-              <div className="h-[500px] w-full">
+              <div className="h-[460px] w-full">
                 <ReactFlow
                   nodes={flowNodes}
                   edges={flowEdges}
@@ -638,18 +601,18 @@ export function CareerPathPage({
               </div>
             </div>
 
-            {/* Side Skill Inspector */}
-            <aside className="xl:col-span-4 rounded-xl border border-[#E6E1F2] bg-[#FAF9FD] p-5 space-y-4">
+            {/* Compact Side Inspector */}
+            <aside className="xl:col-span-4 rounded-xl border border-[#E6E1F2] bg-[#FAF9FD] p-4 space-y-3.5">
               {inspectedSkill && (
                 <>
-                  <div className="border-b border-[#EFEBF7] pb-3">
+                  <div className="border-b border-[#EFEBF7] pb-2.5">
                     <div className="text-xs font-semibold text-[#6D4AFF]">
-                      {inspectedSkill.domain} · {inspectedSkill.level}
+                      {inspectedSkill.domain}
                     </div>
-                    <h3 className="mt-1 font-display text-lg font-bold text-[#1A1625]">
+                    <h3 className="mt-0.5 font-display text-base font-bold text-[#1A1625]">
                       {inspectedSkill.name}
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[#524A6B]">
+                    <p className="mt-1 line-clamp-2 text-xs text-[#524A6B]">
                       {inspectedSkill.description}
                     </p>
                   </div>
@@ -751,22 +714,20 @@ export function CareerPathPage({
           </div>
         ) : (
           /* STEP-BY-STEP ROADMAP VIEW */
-          <div className="space-y-6">
-            {/* Stage 0: Already Acquired */}
+          <div className="space-y-5">
+            {/* Your Skills */}
             <div className="rounded-xl border border-[#D1FAE5] bg-[#F6FEF9] p-4">
               <div className="text-xs font-bold text-[#065F46]">
-                Foundation · Skills Already Acquired ({roadmapBFS.acquiredSkillIds.length})
+                Your Skills ({roadmapBFS.acquiredSkillIds.length})
               </div>
               <div className="mt-2 flex flex-wrap gap-2">
                 {roadmapBFS.acquiredSkillIds.length === 0 ? (
-                  <span className="text-xs text-[#5E5676]">
-                    Add your current skills on Home to start from your existing foundation.
-                  </span>
+                  <span className="text-xs text-[#5E5676]">No existing skills added yet.</span>
                 ) : (
                   roadmapBFS.acquiredSkillIds.map((id) => (
                     <span
                       key={id}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#A7F3D0] bg-white px-3 py-1.5 text-xs font-semibold text-[#065F46]"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#A7F3D0] bg-white px-3 py-1 text-xs font-semibold text-[#065F46]"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       {graph.nodes[id]?.name || id}
@@ -776,62 +737,46 @@ export function CareerPathPage({
               </div>
             </div>
 
-            {/* Ordered Learning Sequence (BFS + Prerequisite-Sorted) */}
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <h3 className="font-display text-base font-bold text-[#1A1625]">
-                  Recommended Learning Sequence ({roadmapBFS.recommendedSequence.length} Steps)
-                </h3>
-                <span className="text-xs text-[#6B6482]">
-                  Prerequisites always scheduled before dependent skills
-                </span>
-              </div>
+            {/* Skills to Learn / Improve */}
+            <div className="space-y-2.5">
+              <h3 className="font-display text-base font-bold text-[#1A1625]">
+                Skills to Learn ({roadmapBFS.recommendedSequence.length})
+              </h3>
 
               {roadmapBFS.recommendedSequence.length === 0 ? (
                 <div className="rounded-xl border border-[#EFEBF7] bg-[#FAF9FD] p-4 text-xs text-[#5E5676]">
                   {roadmapBFS.unreachableTargets.length === 0
-                    ? `You have already mastered every reachable skill required for ${targetRole.title}!`
-                    : 'Only unreachable skills remain — see the missing graph connections alert above.'}
+                    ? `You have all skills required for ${targetRole.title}.`
+                    : 'Only unlinked skills remain — see notice above.'}
                 </div>
               ) : (
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   {roadmapBFS.recommendedSequence.map((item) => {
                     const status = progressMap[item.skill.id] || 'Not Started';
                     return (
                       <div
                         key={item.skill.id}
-                        className="rounded-xl border border-[#E6E1F2] bg-[#FAF9FD] p-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
+                        className="rounded-xl border border-[#E6E1F2] bg-[#FAF9FD] p-3.5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between"
                       >
-                        <div className="flex items-start gap-3.5 min-w-0">
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#6D4AFF] font-mono text-xs font-bold text-white">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#6D4AFF] font-mono text-xs font-bold text-white">
                             {item.stepNumber}
                           </span>
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2 text-xs">
-                              <span className="font-display text-base font-bold text-[#1A1625]">
+                              <span className="font-display text-sm font-bold text-[#1A1625]">
                                 {item.skill.name}
                               </span>
-                              <span className="text-[#6B6482]">· {item.skill.domain}</span>
                               {item.category === 'improve' && (
                                 <span className="font-semibold text-[#B45309]">
-                                  · Improve ({item.currentProficiency} → {item.requiredProficiency})
-                                </span>
-                              )}
-                              {item.category === 'missing-required' && (
-                                <span className="font-semibold text-[#9D174D]">
-                                  · Missing Core Skill
-                                </span>
-                              )}
-                              {item.category === 'bridge-prerequisite' && (
-                                <span className="font-semibold text-[#4C1D95]">
-                                  · Prerequisite Bridge
+                                  · Skills to Improve ({item.currentProficiency} →{' '}
+                                  {item.requiredProficiency})
                                 </span>
                               )}
                             </div>
 
                             {item.pathFromStart.length > 1 && (
-                              <div className="mt-1 flex flex-wrap items-center gap-1 text-xs text-[#5E5676]">
-                                <span className="font-semibold text-[#433C59]">Path:</span>
+                              <div className="mt-0.5 flex flex-wrap items-center gap-1 text-[11px] text-[#5E5676]">
                                 {item.pathFromStart.map((pid, idx) => (
                                   <React.Fragment key={pid}>
                                     <span>{graph.nodes[pid]?.name || pid}</span>
@@ -840,26 +785,17 @@ export function CareerPathPage({
                                 ))}
                               </div>
                             )}
-
-                            {item.prerequisiteIds.length > 0 && (
-                              <div className="mt-1 text-xs text-[#6B6482]">
-                                Prerequisites:{' '}
-                                {item.prerequisiteIds
-                                  .map((pid) => graph.nodes[pid]?.name || pid)
-                                  .join(', ')}
-                              </div>
-                            )}
                           </div>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        <div className="flex items-center gap-2 shrink-0">
                           <a
                             href={item.skill.resources.freeCourse.url}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 rounded-lg border border-[#DED8EC] bg-white px-3 py-1.5 text-xs font-medium text-[#433C59] hover:border-[#6D4AFF]"
+                            className="inline-flex items-center gap-1 rounded-lg border border-[#DED8EC] bg-white px-2.5 py-1.5 text-xs font-medium text-[#433C59] hover:border-[#6D4AFF]"
                           >
-                            Course
+                            Learn
                             <ExternalLink className="h-3 w-3 text-[#6D4AFF]" />
                           </a>
                           <select
@@ -871,7 +807,7 @@ export function CareerPathPage({
                             className="rounded-lg border border-[#DED8EC] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#1A1625]"
                           >
                             <option value="Not Started">Not Started</option>
-                            <option value="Currently Learning">Currently Learning</option>
+                            <option value="Currently Learning">Learning</option>
                             <option value="Completed">Completed</option>
                           </select>
                         </div>
@@ -882,174 +818,104 @@ export function CareerPathPage({
               )}
             </div>
 
-            {/* Final Career Goal Milestone */}
-            <div className="rounded-xl border border-[#C7D2FE] bg-[#EEF2FF] p-4 flex flex-wrap items-center justify-between gap-3">
+            {/* Your Career Goal */}
+            <div className="rounded-xl border border-[#C7D2FE] bg-[#EEF2FF] p-4 flex items-center justify-between gap-3">
               <div>
-                <div className="text-xs font-semibold text-[#4338CA]">Final Career Goal</div>
-                <div className="font-display text-lg font-bold text-[#1A1625]">
-                  {targetRole.title} ({targetRole.domain})
+                <div className="text-xs font-semibold text-[#4338CA]">Your Career Goal</div>
+                <div className="font-display text-base font-bold text-[#1A1625]">
+                  {targetRole.title}
                 </div>
               </div>
-              <span className="font-mono text-sm font-bold text-[#312E81]">
-                {targetRole.avgSalaryRange}
+              <span className="font-mono text-xs font-semibold text-[#312E81]">
+                {targetRole.domain}
               </span>
             </div>
           </div>
         )}
       </section>
 
-      {/* 3. MODULE 2: "Skills You Should Learn Next" (Personalized PageRank Recommendations) */}
-      <section className="rounded-2xl border border-[#E6E1F2] bg-white p-6 shadow-sm space-y-5">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[#EFEBF7] pb-4">
-          <div>
-            <p className="text-xs font-semibold text-[#6D4AFF]">
-              Personalized Skill Ranking · Tailored to Your Profile
-            </p>
-            <h2 className="mt-1 font-display text-xl font-bold text-[#1A1625]">
-              Skills You Should Learn Next
-            </h2>
-            <p className="mt-0.5 text-xs text-[#5E5676]">
-              Ranked by Personalized PageRank relevance to your current skills and{' '}
-              <span className="font-semibold text-[#1A1625]">{targetRole.title}</span> goals.
-            </p>
-          </div>
+      {/* 3. MODULE 2: Skills You Should Learn Next */}
+      <section className="rounded-2xl border border-[#E6E1F2] bg-white p-6 shadow-sm space-y-4">
+        <div className="flex items-center justify-between gap-3 border-b border-[#EFEBF7] pb-3">
+          <h2 className="font-display text-lg font-bold text-[#1A1625]">
+            Skills You Should Learn Next
+          </h2>
           {analysis.recommendations.length > 6 && (
             <button
               type="button"
               onClick={() => setShowAllRecommendations((v) => !v)}
-              className="self-start text-xs font-semibold text-[#6D4AFF] hover:underline whitespace-nowrap"
+              className="text-xs font-semibold text-[#6D4AFF] hover:underline whitespace-nowrap"
             >
-              {showAllRecommendations ? 'Show Top 6' : 'Show Top 12 Recommendations'}
+              {showAllRecommendations ? 'Show Less' : 'Show More'}
             </button>
           )}
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          {visibleRecs.map((rec, idx) => {
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {visibleRecs.map((rec) => {
             const pStyle = PRIORITY_STYLES[rec.priority];
-            const status = progressMap[rec.skill.id] || 'Not Started';
+            const oneLineReason = rec.needsImprovement
+              ? `Upgrade ${rec.currentProficiency} → ${rec.requiredProficiency} for ${targetRole.title}`
+              : rec.isRequiredMissing
+              ? `Core skill needed for ${targetRole.title}`
+              : rec.reason.split(' · ')[0];
             return (
               <article
                 key={rec.skill.id}
-                className="rounded-xl border border-[#E6E1F2] bg-[#FAF9FD] p-5 flex flex-col justify-between space-y-4"
+                className="rounded-xl border border-[#E6E1F2] bg-[#FAF9FD] p-4 flex flex-col justify-between gap-3"
               >
-                <div className="space-y-3">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <div className="flex items-center gap-2 text-xs text-[#5E5676]">
-                        <span className="font-mono font-bold text-[#6D4AFF]">#{idx + 1}</span>
-                        <span>{rec.skill.domain}</span>
-                        <span aria-hidden="true">·</span>
-                        <span
-                          style={{ backgroundColor: pStyle.bg, color: pStyle.text }}
-                          className="rounded px-2 py-0.5 text-[11px] font-semibold"
-                        >
-                          {rec.priority} Priority
-                        </span>
-                      </div>
-                      <h3 className="mt-1 font-display text-lg font-bold text-[#1A1625]">
-                        {rec.skill.name}
-                      </h3>
-                    </div>
-
-                    <div className="text-right shrink-0">
-                      <div className="font-mono text-lg font-bold text-[#4C1D95] tabular-nums">
-                        {rec.normalizedScore}%
-                      </div>
-                      <div className="text-[11px] text-[#6B6482]">Relevance</div>
-                    </div>
+                <div className="space-y-1.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="font-display text-sm font-bold text-[#1A1625] leading-snug">
+                      {rec.skill.name}
+                    </h3>
+                    <span
+                      style={{ backgroundColor: pStyle.bg, color: pStyle.text }}
+                      className="rounded px-2 py-0.5 text-[11px] font-semibold shrink-0"
+                    >
+                      {rec.priority}
+                    </span>
                   </div>
-
-                  {/* Why Recommended */}
-                  <div className="text-xs leading-relaxed text-[#433C59]">
-                    <span className="font-semibold text-[#1A1625]">Why recommended: </span>
-                    {rec.reason}
-                  </div>
-
-                  {/* Prerequisites */}
-                  <div className="text-xs text-[#524A6B]">
-                    <span className="font-semibold text-[#1A1625]">Prerequisites: </span>
-                    {rec.allPrerequisites.length === 0 ? (
-                      <span>None required — ready to begin immediately</span>
-                    ) : (
-                      <span>
-                        {rec.allPrerequisites
-                          .map((p) => `${p.skill.name} (${p.met ? 'Met' : 'Needed'})`)
-                          .join(', ')}
-                      </span>
-                    )}
-                  </div>
+                  <p className="line-clamp-1 text-xs text-[#524A6B]">{oneLineReason}</p>
                 </div>
 
-                {/* Learning Resources + Action */}
-                <div className="border-t border-[#EFEBF7] pt-3 space-y-2.5">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <a
-                      href={rec.skill.resources.youtube.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#E6E1F2] bg-white px-2.5 py-1.5 font-medium text-[#1A1625] hover:border-[#6D4AFF]"
-                    >
-                      <Youtube className="h-3.5 w-3.5 text-[#DC2626]" />
-                      Tutorial
-                    </a>
-                    <a
-                      href={rec.skill.resources.freeCourse.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#E6E1F2] bg-white px-2.5 py-1.5 font-medium text-[#1A1625] hover:border-[#6D4AFF]"
-                    >
-                      <GraduationCap className="h-3.5 w-3.5 text-[#2563EB]" />
-                      Course
-                    </a>
-                    <a
-                      href={rec.skill.resources.documentation.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#E6E1F2] bg-white px-2.5 py-1.5 font-medium text-[#1A1625] hover:border-[#6D4AFF]"
-                    >
-                      <BookOpen className="h-3.5 w-3.5 text-[#6D4AFF]" />
-                      Docs
-                    </a>
-                    <a
-                      href={rec.skill.resources.practiceSite.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#E6E1F2] bg-white px-2.5 py-1.5 font-medium text-[#1A1625] hover:border-[#6D4AFF]"
-                    >
-                      <Code2 className="h-3.5 w-3.5 text-[#059669]" />
-                      Practice
-                    </a>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-2 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setBfsStartOverride(student.existingSkills[0]?.skillId || 'python');
-                        setBfsTargetOverride(rec.skill.id);
-                        setShowModuleInspector(true);
-                        setActiveInspectorTab('m3');
-                      }}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#6D4AFF] hover:underline"
-                    >
-                      <GitBranch className="h-3.5 w-3.5" />
-                      Trace BFS Route
-                    </button>
-
-                    <select
-                      aria-label={`Learning status for ${rec.skill.name}`}
-                      value={status}
-                      onChange={(e) =>
-                        onUpdateProgress(rec.skill.id, e.target.value as LearningStatus)
-                      }
-                      className="rounded-lg border border-[#DED8EC] bg-white px-2.5 py-1 text-xs font-semibold text-[#1A1625]"
-                    >
-                      <option value="Not Started">Not Started</option>
-                      <option value="Currently Learning">Currently Learning</option>
-                      <option value="Completed">Completed</option>
-                    </select>
-                  </div>
+                <div className="flex flex-wrap items-center gap-1.5 border-t border-[#EFEBF7] pt-2.5 text-xs">
+                  <a
+                    href={rec.skill.resources.youtube.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#E6E1F2] bg-white px-2.5 py-1 font-medium text-[#1A1625] hover:border-[#6D4AFF]"
+                  >
+                    <Youtube className="h-3 w-3 text-[#DC2626]" />
+                    Video
+                  </a>
+                  <a
+                    href={rec.skill.resources.freeCourse.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#E6E1F2] bg-white px-2.5 py-1 font-medium text-[#1A1625] hover:border-[#6D4AFF]"
+                  >
+                    <GraduationCap className="h-3 w-3 text-[#2563EB]" />
+                    Course
+                  </a>
+                  <a
+                    href={rec.skill.resources.documentation.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#E6E1F2] bg-white px-2.5 py-1 font-medium text-[#1A1625] hover:border-[#6D4AFF]"
+                  >
+                    <BookOpen className="h-3 w-3 text-[#6D4AFF]" />
+                    Docs
+                  </a>
+                  <a
+                    href={rec.skill.resources.practiceSite.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#E6E1F2] bg-white px-2.5 py-1 font-medium text-[#1A1625] hover:border-[#6D4AFF]"
+                  >
+                    <Code2 className="h-3 w-3 text-[#059669]" />
+                    Practice
+                  </a>
                 </div>
               </article>
             );
@@ -1057,25 +923,20 @@ export function CareerPathPage({
         </div>
       </section>
 
-      {/* 4. Alternative Career Suggestions */}
+      {/* 4. Alternative Careers */}
       <section className="rounded-2xl border border-[#E6E1F2] bg-white p-6 shadow-sm space-y-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[#EFEBF7] pb-3">
-          <div>
-            <h2 className="font-display text-xl font-bold text-[#1A1625] flex items-center gap-2">
-              <TrendingUp className="h-5 w-5 text-[#2563EB]" />
-              Alternative Career Suggestions
-            </h2>
-            <p className="mt-0.5 text-xs text-[#5E5676]">
-              Related career paths matched against your existing skills across the Career Database.
-            </p>
-          </div>
+        <div className="flex items-center justify-between gap-3 border-b border-[#EFEBF7] pb-3">
+          <h2 className="font-display text-lg font-bold text-[#1A1625] flex items-center gap-2">
+            <TrendingUp className="h-4 w-4 text-[#2563EB]" />
+            Alternative Careers
+          </h2>
           <button
             type="button"
             onClick={() => setShowCompareModal(true)}
-            className="inline-flex items-center gap-1.5 self-start rounded-xl border border-[#DCD4F4] bg-[#FAF9FD] px-3.5 py-2 text-xs font-semibold text-[#4C1D95] hover:bg-[#F3EEFF] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCD4F4] bg-[#FAF9FD] px-3 py-1.5 text-xs font-semibold text-[#4C1D95] hover:bg-[#F3EEFF] whitespace-nowrap"
           >
             <GitCompare className="h-3.5 w-3.5" />
-            Compare Careers Side-by-Side
+            Compare Careers
           </button>
         </div>
 
@@ -1083,43 +944,30 @@ export function CareerPathPage({
           {analysis.alternativeCareers.slice(0, 6).map((alt) => (
             <div
               key={alt.role.id}
-              className="rounded-xl border border-[#EFEBF7] bg-[#FAF9FD] p-4 flex flex-col justify-between space-y-4"
+              className="rounded-xl border border-[#EFEBF7] bg-[#FAF9FD] p-4 flex flex-col justify-between gap-3"
             >
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-medium text-[#5E5676]">{alt.role.domain}</span>
-                  <span className="font-mono font-bold text-[#2563EB] tabular-nums">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-display text-sm font-bold text-[#1A1625] truncate">
+                    {alt.role.title}
+                  </h3>
+                  <span className="font-mono text-xs font-bold text-[#2563EB] tabular-nums shrink-0">
                     {alt.compatibilityPercentage}% Match
                   </span>
                 </div>
-                <h3 className="font-display text-base font-bold text-[#1A1625]">
-                  {alt.role.title}
-                </h3>
 
-                <div className="text-xs text-[#524A6B]">
-                  <span className="font-semibold text-[#065F46]">Matching skills: </span>
-                  {alt.matchedSkills.length > 0
-                    ? alt.matchedSkills.map((s) => s.name).join(', ')
-                    : 'Foundational transferable skills'}
-                </div>
-
-                <div className="text-xs text-[#524A6B]">
-                  <span className="font-semibold text-[#9D174D]">
-                    Additional skills required:{' '}
-                  </span>
+                <p className="line-clamp-2 text-xs text-[#524A6B]">
+                  <span className="font-semibold text-[#9D174D]">Missing skills: </span>
                   {alt.additionalSkillsRequired.length > 0
                     ? alt.additionalSkillsRequired
-                        .slice(0, 4)
-                        .map(
-                          (req) =>
-                            `${req.skill.name}${req.status === 'improve' ? ' (upgrade)' : ''}`
-                        )
+                        .slice(0, 3)
+                        .map((req) => req.skill.name)
                         .join(', ') +
-                      (alt.additionalSkillsRequired.length > 4
-                        ? ` +${alt.additionalSkillsRequired.length - 4} more`
+                      (alt.additionalSkillsRequired.length > 3
+                        ? ` +${alt.additionalSkillsRequired.length - 3}`
                         : '')
-                    : 'All required skills met!'}
-                </div>
+                    : 'None'}
+                </p>
               </div>
 
               <button
@@ -1131,38 +979,36 @@ export function CareerPathPage({
                 className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-white border border-[#DCD4F4] px-3 py-2 text-xs font-semibold text-[#4C1D95] transition-colors hover:bg-[#F3EEFF]"
               >
                 <Compass className="h-3.5 w-3.5" />
-                Select & Regenerate Roadmap
+                Explore
               </button>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 5. Collapsible Core Graph Modules Workbench (Modules 1, 2, 3 Full Algorithm Inspector) */}
+      {/* 5. Collapsible Graph Modules Inspector (Modules 1, 2, 3) */}
       <section className="rounded-2xl border border-[#E6E1F2] bg-white shadow-sm overflow-hidden">
         <button
           type="button"
           onClick={() => setShowModuleInspector((v) => !v)}
-          className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left hover:bg-[#FAF9FD] transition-colors"
+          className="flex w-full items-center justify-between gap-4 px-6 py-3.5 text-left hover:bg-[#FAF9FD] transition-colors"
         >
-          <div>
-            <div className="text-xs font-semibold text-[#6D4AFF]">
-              Algorithmic Transparency · Shared Graph Engine
-            </div>
-            <div className="font-display text-base font-bold text-[#1A1625]">
-              Inspect Core Graph Modules (Module 1: Skill Graph · Module 2: PPR · Module 3: BFS Traversal)
-            </div>
+          <div className="font-display text-sm font-bold text-[#1A1625]">
+            Graph Algorithm Modules{' '}
+            <span className="font-normal text-xs text-[#5E5676]">
+              (Module 1: Skill Graph · Module 2: PageRank · Module 3: BFS)
+            </span>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCD4F4] bg-[#F8F6FD] px-3 py-1.5 text-xs font-semibold text-[#4C1D95] shrink-0">
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCD4F4] bg-[#F8F6FD] px-3 py-1 text-xs font-semibold text-[#4C1D95] shrink-0">
             {showModuleInspector ? (
               <>
-                Hide Modules
-                <ChevronUp className="h-4 w-4" />
+                Hide
+                <ChevronUp className="h-3.5 w-3.5" />
               </>
             ) : (
               <>
-                Open Modules
-                <ChevronDown className="h-4 w-4" />
+                Inspect
+                <ChevronDown className="h-3.5 w-3.5" />
               </>
             )}
           </span>
@@ -1181,7 +1027,7 @@ export function CareerPathPage({
                 }`}
               >
                 <Network className="h-3.5 w-3.5" />
-                Module 1: Skill Graph & Cosine Similarity
+                Module 1: Skill Graph
               </button>
               <button
                 type="button"
@@ -1193,7 +1039,7 @@ export function CareerPathPage({
                 }`}
               >
                 <Sparkles className="h-3.5 w-3.5" />
-                Module 2: Personalized PageRank Details
+                Module 2: Skill Ranking
               </button>
               <button
                 type="button"
@@ -1205,7 +1051,7 @@ export function CareerPathPage({
                 }`}
               >
                 <GitBranch className="h-3.5 w-3.5" />
-                Module 3: BFS Queue Traversal Explorer
+                Module 3: BFS Traversal
               </button>
             </div>
 
